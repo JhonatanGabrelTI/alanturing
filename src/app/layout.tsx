@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 
-const inter = Inter({
-  variable: "--font-inter",
+// Vamos usar Manrope para um visual mais premium e tech
+const sansFont = Manrope({
+  variable: "--font-inter", // mantendo a variavel para nao quebrar onde ja for usada
   subsets: ["latin"],
   display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  weight: ["300", "400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -51,12 +52,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} antialiased`}>
+    <html lang="pt-BR" className={`${sansFont.variable} antialiased`}>
       <head>
-        <meta name="theme-color" content="#050510" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <meta name="theme-color" content="#050816" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
       </head>
-      <body className="min-h-screen bg-dark-900 text-foreground font-sans overflow-x-hidden">
+      <body className="min-h-screen bg-[#050816] text-white font-sans overflow-x-hidden">
         <SmoothScroll>
           {children}
         </SmoothScroll>

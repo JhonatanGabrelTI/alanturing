@@ -2,87 +2,79 @@
 
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import TextReveal from './TextReveal';
 
 export default function AboutSection() {
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section id="sobre" className="section-padding bg-black relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] orb-blue blur-[80px] md:blur-[120px] opacity-30 mix-blend-screen pointer-events-none"></div>
+    <section id="sobre" className="section-padding bg-[#0D1224] relative overflow-hidden">
+      <div className="absolute inset-0 bg-grid opacity-20" />
       
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6" ref={ref}>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          
-          <div className="space-y-6 sm:space-y-8">
-            <div>
-              <motion.h2 
-                initial={{ opacity: 0, y: 20 }}
-                animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                transition={{ duration: 0.5 }}
-                className="text-sm font-semibold tracking-wider text-blue-500 uppercase mb-3"
-              >
-                Sobre a Alan Turing
-              </motion.h2>
-              <div className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-5 sm:mb-6 text-white">
-                <TextReveal text="Arquitetando o futuro" delay={0.1} />
-                <TextReveal text="da automação." className="gradient-text-primary" delay={0.2} />
-              </div>
-            </div>
-
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="text-gray-400 space-y-4 text-sm sm:text-base leading-relaxed"
-            >
-              <p>
-                Nascemos da crença de que processos repetitivos não devem limitar o potencial humano. Desenvolvemos ecossistemas de software impulsionados por Inteligência Artificial para operar infraestruturas corporativas complexas.
-              </p>
-              <p>
-                Não entregamos apenas código; projetamos agentes autônomos e painéis de controle precisos que reduzem fricção e maximizam rentabilidade matemática.
-              </p>
-            </motion.div>
-
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="grid grid-cols-2 gap-3 sm:gap-4 pt-2 sm:pt-4"
-            >
-              <div className="linear-card p-4 flex flex-col justify-center">
-                <div className="text-xl sm:text-2xl font-bold text-white mb-1">99.9%</div>
-                <div className="text-[10px] sm:text-xs text-gray-500 uppercase tracking-wider">Uptime Garantido</div>
-              </div>
-              <div className="linear-card p-4 flex flex-col justify-center">
-                <div className="text-xl sm:text-2xl font-bold text-white mb-1">&lt; 50ms</div>
-                <div className="text-[10px] sm:text-xs text-gray-500 uppercase tracking-wider">Latência Média</div>
-              </div>
-            </motion.div>
-          </div>
-
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={isVisible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative h-[300px] sm:h-[400px] lg:h-[600px] w-full linear-card flex items-center justify-center overflow-hidden"
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 relative z-10" ref={ref}>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+            transition={{ duration: 0.6 }}
           >
-            <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center opacity-10"></div>
-            
-            <div className="relative z-10 w-2/3 sm:w-3/4 aspect-square rounded-full border border-white/5 flex items-center justify-center" style={{ animation: 'spin 60s linear infinite' }}>
-              <div className="w-2/3 aspect-square rounded-full border border-blue-500/20 flex items-center justify-center">
-                <div className="w-1/3 aspect-square rounded-full bg-gradient-to-tr from-blue-600 to-cyan-400 blur-xl opacity-50"></div>
-              </div>
+            <div className="text-sm font-semibold tracking-wider text-purple-400 uppercase mb-4">
+              A Empresa
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight mb-6">
+              Nascemos para <span className="gradient-text-purple">descomplicar</span> a inteligência artificial.
+            </h2>
+            <div className="space-y-4 text-gray-400 text-lg">
+              <p>
+                A Alan Turing foi fundada com um propósito claro: democratizar o acesso à inteligência artificial e automação para empresas de todos os tamanhos.
+              </p>
+              <p>
+                Acreditamos que a tecnologia deve trabalhar para as pessoas, e não o contrário. Por isso, desenvolvemos ecossistemas que assumem as tarefas repetitivas, permitindo que sua equipe foque no que realmente importa: estratégia, criatividade e relacionamento.
+              </p>
             </div>
             
-            <div className="absolute z-20 glass-panel px-4 sm:px-6 py-3 sm:py-4 rounded-xl border border-white/10 shadow-2xl backdrop-blur-2xl">
-              <div className="flex items-center gap-2 sm:gap-3">
-                <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></div>
-                <div className="text-xs sm:text-sm font-mono text-white tracking-widest">TURING.CORE // ACTIVE</div>
+            <div className="grid grid-cols-2 gap-6 mt-10">
+              <div className="border-l-2 border-purple-500 pl-4">
+                <div className="text-3xl font-bold text-white mb-1">Missão</div>
+                <div className="text-sm text-gray-500">Escalar negócios através da tecnologia autônoma.</div>
+              </div>
+              <div className="border-l-2 border-blue-500 pl-4">
+                <div className="text-3xl font-bold text-white mb-1">Visão</div>
+                <div className="text-sm text-gray-500">Ser a referência global em automações Enterprise.</div>
               </div>
             </div>
           </motion.div>
 
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="relative"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-blue-500/20 blur-[60px] rounded-full" />
+            <div className="card-glass p-8 relative overflow-hidden border-purple-500/20">
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500 to-blue-500" />
+              
+              <h3 className="text-xl font-bold text-white mb-6">Nossos Pilares Técnicos</h3>
+              
+              <div className="space-y-6">
+                {[
+                  { title: 'Excelência em Código', desc: 'Sistemas resilientes, tipados e escaláveis.' },
+                  { title: 'Segurança by Design', desc: 'Dados criptografados e proteção total de ponta a ponta.' },
+                  { title: 'Performance Extrema', desc: 'Latência mínima e processamento otimizado na borda.' },
+                ].map((item, i) => (
+                  <div key={i} className="flex gap-4 group">
+                    <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center shrink-0 group-hover:bg-purple-500/20 group-hover:text-purple-400 transition-colors">
+                      <svg className="w-5 h-5 text-gray-400 group-hover:text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    </div>
+                    <div>
+                      <h4 className="text-white font-semibold mb-1 group-hover:text-purple-400 transition-colors">{item.title}</h4>
+                      <p className="text-sm text-gray-500">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
